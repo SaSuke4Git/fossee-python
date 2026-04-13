@@ -31,7 +31,10 @@ const Charts = () => {
   return (
     <div className="space-y-6">
       
-      {/* Container 1: Bar Chart */}
+      {/* Container 1: Bar Chart 
+          Visualizes the 12-month array using ResponsiveContainer to maintain fluidity
+          across desktop and mobile views. The CartesianGrid is simplified for clarity.
+      */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 lg:p-8">
         <div className="mb-6">
           <h3 className="text-xl font-bold text-gray-900">Monthly Workshop Trend</h3>
@@ -67,7 +70,10 @@ const Charts = () => {
         </table>
       </div>
 
-      {/* Container 2: Pie Chart */}
+        {/* Container 2: Pie Chart 
+            Displays proportional software usage. Outer/Inner radius configs create a modern 
+            'donut' aesthetic. Legend is attached to the bottom for optimal mobile flow.
+        */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 lg:p-8">
         <div className="mb-6">
           <h3 className="text-xl font-bold text-gray-900">Distribution by Software</h3>

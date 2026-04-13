@@ -23,3 +23,57 @@ The UI heavily prioritizes **Clarity and Data Hierarchy**:
 ## 4. Most Challenging Obstacle
 **Migrating Legacy Statistics to Real-Time State.**
 The most difficult transition was restructuring how the initial Django templates dumped complex aggregations directly into Django template tags vs. an asynchronous React state. Designing the `Charts.jsx` and `IndiaMap.jsx` to respond elegantly to missing data while mapping visual tooltips (instead of just printing rows iteratively) required converting standard model attributes into a deeply interactive client-side dictionary structure. This forced implementing Screen Reader (`sr-only`) backup tables to ensure complex data didn't become invisible to non-visual users relying on screen readers.
+
+---
+
+## 5. Visual Showcase
+*Check out the live demo of the frontend redesign here:* **[Live Demo Hosted on Vercel](#)**
+
+### Before and After
+*Legacy Dashboard vs. the entirely fluid, modernized React Architecture.*
+
+| Before (Django Template) | After (React + Tailwind v4) |
+| :---: | :---: |
+| ![Before UI](./public/screenshots/before.png) | ![After UI](./public/screenshots/after.png) |
+
+---
+
+## 6. Setup Instructions
+
+The application utilizes a decoupled architecture. You must run both the Django backend and the React frontend simultaneously.
+
+### Part 1: Django Backend
+1. Ensure your Python environment is active (e.g. `venv`).
+2. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Run migrations to initialize the local `db.sqlite3` database:
+   ```bash
+   python manage.py makemigrations
+   python manage.py makemigrations cms
+   python manage.py migrate
+   ```
+4. Start the backend Django server (runs on `http://127.0.0.1:8000/` by default):
+   ```bash
+   python manage.py runserver 0.0.0.0:8000
+   ```
+
+### Part 2: React Frontend (Vite)
+1. Open a new terminal instance and step into the `frontend` directory:
+   ```bash
+   cd frontend
+   ```
+2. Install Node dependencies:
+   ```bash
+   npm install
+   ```
+3. Set the Environment Variable connecting React to Django (Standard deployment practice). Create a `.env` file in the `frontend` root:
+   ```env
+   VITE_API_URL=http://127.0.0.1:8000/api
+   ```
+4. Start the frontend development server:
+   ```bash
+   npm run dev
+   ```
+*(The React app will instantly boot up, typically on `http://localhost:5173/`)*
